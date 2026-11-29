@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { generateEmbedding } from '../api/apiClient'
 
 export default function EmbeddingPanel() {

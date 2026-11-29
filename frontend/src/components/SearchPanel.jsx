@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { semanticSearch } from '../api/apiClient'
 
 const DEFAULT_CANDIDATES = [
