@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const client = axios.create({
-  baseURL: 'http://127.0.0.1:8001',
+  baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001',
   headers: { 'Content-Type': 'application/json' },
   timeout: 30000,
 })
@@ -23,6 +23,11 @@ export async function semanticSearch(query, candidates, topK = 5) {
 
 export async function getModelInfo() {
   const { data } = await client.get('/model-info')
+  return data
+}
+
+export async function getEvaluationResults() {
+  const { data } = await client.get('/evaluation-results')
   return data
 }
 

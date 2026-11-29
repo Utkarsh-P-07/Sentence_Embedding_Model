@@ -30,18 +30,14 @@ Fine-tuned on 1B+ sentence pairs using Multiple Negatives Ranking Loss and a con
 
 ## Evaluation
 
-| Benchmark | Metric | Score |
-|---|---|---|
-| STS Benchmark | Spearman ρ | 0.8829 |
-| STS12 | Spearman ρ | 0.7538 |
-| STS13 | Spearman ρ | 0.8356 |
-| STS14 | Spearman ρ | 0.8051 |
+Run `python -m evaluation.evaluate_sts` from the backend directory to measure this project's model against the STS Benchmark test split. The latest local result is saved to `backend/evaluation/results/sts_results.json` and displayed in the Evaluation Dashboard. Results can vary with the dataset source or version.
 
 ## Limitations
 
 - 256-token max; longer inputs are truncated.
 - Primarily English; multilingual quality is lower.
 - May reproduce biases from training data.
+- Cosine similarity ranges from -1 to 1; L2 normalization does not constrain scores to nonnegative values.
 
 ## Citation
 

@@ -1,6 +1,6 @@
 # API Reference
 
-Base URL: `http://localhost:8000`
+Base URL: `http://localhost:8001`
 
 ---
 
@@ -38,6 +38,28 @@ Model metadata.
 
 ---
 
+## GET /evaluation-results
+
+Return the latest saved STS Benchmark evaluation.
+
+**Response:**
+```json
+{
+  "model_name": "all-MiniLM-L6-v2",
+  "model_version": "1.0.0",
+  "dataset": "STS Benchmark",
+  "split": "test",
+  "num_pairs": 1379,
+  "spearman_correlation": 0.820325,
+  "p_value": 0.0,
+  "metric": "cosine_similarity"
+}
+```
+
+Returns `404` if no evaluation has been run yet.
+
+---
+
 ## POST /embed
 
 Generate a sentence embedding.
@@ -50,18 +72,20 @@ Generate a sentence embedding.
 **Response:**
 ```json
 {
-  "embedding": [0.0123, -0.0456, "..."],
   "model_name": "all-MiniLM-L6-v2",
   "model_version": "1.0.0",
   "dimensions": 384
 }
 ```
 
+The response also includes `embedding`, an array of 384 floating-point values.
+
 ---
 
 ## POST /similarity
 
 Compute cosine similarity between two sentences.
+The returned cosine similarity score ranges from `-1` to `1`.
 
 **Request:**
 ```json

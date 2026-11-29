@@ -8,7 +8,7 @@ router = APIRouter()
 
 
 @router.post("/search")
-async def semantic_search(request: SearchRequest):
+def semantic_search(request: SearchRequest):
     try:
         query_emb = embedding_model.encode(request.query)
         candidate_embs = embedding_model.encode_batch(request.candidates)

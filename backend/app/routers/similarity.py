@@ -1,17 +1,18 @@
 from fastapi import APIRouter, HTTPException
 from app.models.embedding_model import embedding_model
 from app.schemas.requests import SimilarityRequest
+from app.utils.similarity_utils import cosine_similarity
 from config import settings
 
 router = APIRouter()
 
 
 @router.post("/similarity")
-async def compute_similarity(request: SimilarityRequest):
+def compute_similarity(request: SimilarityRequest):
     try:
         emb1 = embedding_model.encode(request.sentence1)
         emb2 = embedding_model.encode(request.sentence2)
-        score = embedding_model.cosine_similarity(emb1, emb2)
+        score = cosine_similarity(emb1, emb2)
         return {
             "similarity_score": round(score, 6),
             "sentence1": request.sentence1,

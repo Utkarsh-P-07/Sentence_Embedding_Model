@@ -37,10 +37,11 @@ export default function EmbeddingPanel() {
       </p>
 
       <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor="sentence-input" className="block text-sm font-medium text-gray-700 mb-2">
           Input Sentence
         </label>
         <textarea
+          id="sentence-input"
           className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
           rows={3}
           placeholder="Enter a sentence..."
@@ -65,7 +66,7 @@ export default function EmbeddingPanel() {
       {result && (
         <div className="bg-white rounded-xl shadow p-6">
           <h2 className="text-lg font-semibold text-gray-800 mb-4">Result</h2>
-          <div className="grid grid-cols-3 gap-4 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div className="bg-indigo-50 rounded-lg p-3">
               <p className="text-xs text-indigo-400 font-medium">Model</p>
               <p className="text-sm font-semibold text-indigo-800">{result.model_name}</p>

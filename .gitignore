@@ -23,7 +23,7 @@ dist/
 *.onnx
 *.safetensors
 .cache/
-models/
+/models/
 
 # OS
 .DS_Store

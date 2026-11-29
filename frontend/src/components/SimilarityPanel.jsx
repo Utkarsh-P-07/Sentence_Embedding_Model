@@ -42,14 +42,15 @@ export default function SimilarityPanel() {
     <div>
       <h1 className="text-2xl font-bold mb-2 text-gray-800">Semantic Similarity</h1>
       <p className="text-gray-500 mb-6">
-        Compare two sentences and compute their cosine similarity score.
+        Compare two sentences and compute their cosine similarity score, ranging from -1 to 1.
       </p>
 
       <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow p-6 mb-6">
         <div className="grid grid-cols-1 gap-4 mb-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Sentence 1</label>
+            <label htmlFor="sentence1-input" className="block text-sm font-medium text-gray-700 mb-1">Sentence 1</label>
             <textarea
+              id="sentence1-input"
               className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
               rows={2}
               placeholder="Enter first sentence..."
@@ -58,8 +59,9 @@ export default function SimilarityPanel() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Sentence 2</label>
+            <label htmlFor="sentence2-input" className="block text-sm font-medium text-gray-700 mb-1">Sentence 2</label>
             <textarea
+              id="sentence2-input"
               className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
               rows={2}
               placeholder="Enter second sentence..."
@@ -86,7 +88,8 @@ export default function SimilarityPanel() {
       {result && (() => {
         const score = result.similarity_score
         const { label, color } = getLabel(score)
-        const pct = Math.round(score * 100)
+        const barLeft = score < 0 ? (1 + Math.max(-1, score)) * 50 : 50
+        const barWidth = Math.min(1, Math.abs(score)) * 50
         return (
           <div className="bg-white rounded-xl shadow p-6">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">Result</h2>
@@ -94,11 +97,21 @@ export default function SimilarityPanel() {
               <span className="text-4xl font-bold text-gray-800">{score.toFixed(4)}</span>
               <span className={`text-lg font-semibold ${color}`}>{label}</span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-4 mb-4">
+            <div
+              className="relative w-full bg-gray-200 rounded-full h-4 mb-4"
+              role="img"
+              aria-label={`Cosine similarity scale from -1 to 1; score ${score.toFixed(4)}`}
+            >
+              <div className="absolute left-1/2 top-0 h-4 w-px bg-gray-500" />
               <div
-                className={`h-4 rounded-full transition-all duration-500 ${getBarColor(score)}`}
-                style={{ width: `${pct}%` }}
+                className={`absolute top-0 h-4 rounded-full transition-all duration-500 ${getBarColor(score)}`}
+                style={{ left: `${barLeft}%`, width: `${barWidth}%` }}
               />
+            </div>
+            <div className="flex justify-between text-xs text-gray-400 -mt-3 mb-4">
+              <span>-1</span>
+              <span>0</span>
+              <span>1</span>
             </div>
             <p className="text-xs text-gray-400">Model: {result.model_name} v{result.model_version}</p>
           </div>

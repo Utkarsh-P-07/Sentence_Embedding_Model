@@ -47,29 +47,11 @@ const sections = [
   {
     title: 'Evaluation',
     content: (
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className="text-left p-2 rounded-tl">Benchmark</th>
-            <th className="text-left p-2">Metric</th>
-            <th className="text-left p-2 rounded-tr">Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[
-            ['STS Benchmark', 'Spearman ρ', '0.8829'],
-            ['STS12', 'Spearman ρ', '0.7538'],
-            ['STS13', 'Spearman ρ', '0.8356'],
-            ['STS14', 'Spearman ρ', '0.8051'],
-          ].map(([bench, metric, score]) => (
-            <tr key={bench} className="border-b border-gray-100">
-              <td className="p-2">{bench}</td>
-              <td className="p-2 text-gray-500">{metric}</td>
-              <td className="p-2 font-semibold text-indigo-700">{score}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <p>
+        Run <code>python -m evaluation.evaluate_sts</code> from the backend directory to measure
+        this project against the STS Benchmark test split. The latest local result appears in the
+        Evaluation Dashboard; scores may vary with the dataset source or version.
+      </p>
     ),
   },
   {
@@ -89,7 +71,7 @@ const sections = [
       <ul className="list-disc list-inside space-y-1">
         <li>Model weights are ~80MB (downloaded on first use).</li>
         <li>GPU recommended for batches larger than 128 sentences.</li>
-        <li>Cosine similarity is bounded to [–1, 1]; normalized embeddings keep it in [0, 1] for positive sentences.</li>
+        <li>Cosine similarity ranges from -1 to 1; L2 normalization does not constrain scores to nonnegative values.</li>
       </ul>
     ),
   },

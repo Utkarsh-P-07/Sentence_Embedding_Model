@@ -1,25 +1,32 @@
 import { useEffect, useState } from 'react'
-import { getModelInfo } from '../api/apiClient'
+import { getEvaluationResults, getModelInfo } from '../api/apiClient'
 
 export default function EvaluationDashboard() {
   const [modelInfo, setModelInfo] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [evaluationResults, setEvaluationResults] = useState(null)
+  const [evaluationLoading, setEvaluationLoading] = useState(true)
+  const [evaluationMissing, setEvaluationMissing] = useState(false)
+  const [evaluationError, setEvaluationError] = useState(null)
 
   useEffect(() => {
     getModelInfo()
       .then(setModelInfo)
-      .catch((err) => setError(err.message))
+      .catch((err) => setError(err.response?.data?.detail || err.message))
       .finally(() => setLoading(false))
-  }, [])
 
-  const STS_RESULTS = {
-    spearman: 0.8829,
-    dataset: 'STS Benchmark',
-    split: 'test',
-    num_pairs: 1379,
-    metric: 'cosine_similarity',
-  }
+    getEvaluationResults()
+      .then(setEvaluationResults)
+      .catch((err) => {
+        if (err.response?.status === 404) {
+          setEvaluationMissing(true)
+          return
+        }
+        setEvaluationError(err.response?.data?.detail || err.message)
+      })
+      .finally(() => setEvaluationLoading(false))
+  }, [])
 
   return (
     <div>
@@ -31,37 +38,54 @@ export default function EvaluationDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div className="bg-white rounded-xl shadow p-6">
           <h2 className="text-lg font-semibold text-gray-800 mb-4">STS Benchmark Results</h2>
-          <div className="flex items-center gap-4 mb-4">
-            <span className="text-5xl font-bold text-indigo-600">{STS_RESULTS.spearman.toFixed(4)}</span>
-            <div>
-              <p className="text-sm font-medium text-gray-600">Spearman Correlation</p>
-              <p className="text-xs text-gray-400">{STS_RESULTS.dataset} · {STS_RESULTS.split} split</p>
-            </div>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
-            <div
-              className="h-3 rounded-full bg-indigo-500"
-              style={{ width: `${Math.round(STS_RESULTS.spearman * 100)}%` }}
-            />
-          </div>
-          <dl className="grid grid-cols-2 gap-3 text-sm">
-            <div>
-              <dt className="text-gray-500">Dataset</dt>
-              <dd className="font-medium">{STS_RESULTS.dataset}</dd>
-            </div>
-            <div>
-              <dt className="text-gray-500">Split</dt>
-              <dd className="font-medium capitalize">{STS_RESULTS.split}</dd>
-            </div>
-            <div>
-              <dt className="text-gray-500">Pairs</dt>
-              <dd className="font-medium">{STS_RESULTS.num_pairs.toLocaleString()}</dd>
-            </div>
-            <div>
-              <dt className="text-gray-500">Metric</dt>
-              <dd className="font-medium">{STS_RESULTS.metric.replace(/_/g, ' ')}</dd>
-            </div>
-          </dl>
+          {evaluationLoading && <p className="text-sm text-gray-400">Loading evaluation results...</p>}
+          {evaluationMissing && (
+            <p className="text-sm text-gray-600">
+              No results yet. Run <code>python -m evaluation.evaluate_sts</code> from the backend folder to generate them.
+            </p>
+          )}
+          {evaluationError && <p className="text-sm text-red-500">{evaluationError}</p>}
+          {evaluationResults && (
+            <>
+              <div className="flex items-center gap-4 mb-4">
+                <span className="text-5xl font-bold text-indigo-600">
+                  {evaluationResults.spearman_correlation.toFixed(4)}
+                </span>
+                <div>
+                  <p className="text-sm font-medium text-gray-600">Spearman Correlation</p>
+                  <p className="text-xs text-gray-400">
+                    {evaluationResults.dataset} · {evaluationResults.split} split
+                  </p>
+                </div>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
+                <div
+                  className="h-3 rounded-full bg-indigo-500"
+                  style={{
+                    width: `${Math.max(0, Math.min(100, evaluationResults.spearman_correlation * 100))}%`,
+                  }}
+                />
+              </div>
+              <dl className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <dt className="text-gray-500">Dataset</dt>
+                  <dd className="font-medium">{evaluationResults.dataset}</dd>
+                </div>
+                <div>
+                  <dt className="text-gray-500">Split</dt>
+                  <dd className="font-medium capitalize">{evaluationResults.split}</dd>
+                </div>
+                <div>
+                  <dt className="text-gray-500">Pairs</dt>
+                  <dd className="font-medium">{evaluationResults.num_pairs.toLocaleString()}</dd>
+                </div>
+                <div>
+                  <dt className="text-gray-500">Metric</dt>
+                  <dd className="font-medium">{evaluationResults.metric.replace(/_/g, ' ')}</dd>
+                </div>
+              </dl>
+            </>
+          )}
         </div>
 
         <div className="bg-white rounded-xl shadow p-6">
@@ -94,7 +118,7 @@ export default function EvaluationDashboard() {
           The Semantic Textual Similarity Benchmark (STS-B) measures the degree to which two sentences are semantically equivalent.
           Human annotators rate sentence pairs on a scale of 0 (completely dissimilar) to 5 (completely equivalent).
           Spearman correlation measures the agreement between model-predicted cosine similarities and these human scores.
-          A correlation of ≥0.88 is state-of-the-art for this model class.
+          Results shown above come from the latest evaluation run saved by this project.
         </p>
         <p className="text-xs text-blue-500 mt-3">
           To run a fresh evaluation: <code className="bg-blue-100 rounded px-1">cd backend &amp;&amp; python -m evaluation.evaluate_sts</code>
