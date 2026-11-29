@@ -17,8 +17,7 @@ Sentence_Embedding_Model/
 │   ├── app/           # Application code
 │   ├── evaluation/    # STS Benchmark evaluation
 │   ├── config.py      # App configuration
-│   ├── requirements.txt
-│   └── Dockerfile
+│   └── requirements.txt
 ├── frontend/          # React frontend
 │   └── src/
 │       ├── components/
@@ -78,28 +77,19 @@ By default, the frontend connects to `http://127.0.0.1:8001`. Set `VITE_API_URL`
 VITE_API_URL=http://localhost:8001
 ```
 
-### Docker (Backend only)
-
-```bash
-cd backend
-docker build -t sentence-embedding-api .
-docker run -p 8001:8001 sentence-embedding-api
-```
-
-The container downloads the model from Hugging Face on first startup, so it needs internet access initially.
-
 ## Deploy (Vercel + Render)
 
-Deploy the backend and frontend as separate services. Model loading requires memory and the model is downloaded at startup; select a Render instance with enough RAM (about 2 GB is recommended). Free instances may run out of memory or have slow cold starts. Check Render's current plans and pricing before deploying.
+Deploy the backend and frontend as separate services.
 
 ### Backend on Render
 
-1. Create a **Web Service** from this GitHub repository and select **Docker** as the runtime.
-2. Set the **Root Directory** to `backend` (the Dockerfile is `backend/Dockerfile`).
-3. Set the health check path to `/health`.
-4. Deploy, then copy the service URL, for example `https://your-api.onrender.com`.
+1. Create a **Web Service** from this GitHub repository and select **Python** as the runtime.
+2. Set the **Root Directory** to `backend`.
+3. Use `pip install -r requirements.txt` as the build command.
+4. Use `uvicorn app.main:app --host 0.0.0.0 --port $PORT` as the start command.
+5. Set the health check path to `/health`, then deploy and copy the service URL (for example, `https://your-api.onrender.com`).
 
-The container listens on Render's `PORT` environment variable and falls back to port `8001` for local Docker use. The first startup downloads the model from Hugging Face.
+The first startup downloads the model from Hugging Face. Choose an instance with enough memory for model inference (about 2 GB is recommended); free instances may run out of memory or have slow cold starts. Check Render's current plans and pricing before deploying.
 
 ### Frontend on Vercel
 
