@@ -13,16 +13,19 @@ A full-stack application for sentence embeddings, semantic similarity, and seman
 
 ```
 Sentence_Embedding_Model/
-├── backend/           # FastAPI backend
-│   ├── app/           # Application code
-│   ├── evaluation/    # STS Benchmark evaluation
-│   ├── config.py      # App configuration
+├── .github/workflows/backend-tests.yml
+├── backend/                  # FastAPI backend (Render Python runtime)
+│   ├── .python-version
+│   ├── app/
+│   ├── evaluation/
+│   ├── config.py
 │   └── requirements.txt
-├── frontend/          # React frontend
-│   └── src/
-│       ├── components/
-│       └── api/
-├── docs/              # Documentation
+├── frontend/                 # React frontend (Vercel)
+│   ├── src/
+│   │   ├── api/
+│   │   └── components/
+│   └── vercel.json
+├── docs/
 └── README.md
 ```
 
