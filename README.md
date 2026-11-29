@@ -2,6 +2,14 @@
 
 A full-stack application for sentence embeddings, semantic similarity, and semantic search powered by Sentence-BERT (`all-MiniLM-L6-v2`).
 
+<p align="center">
+  <a href="#live-demo">Live demo</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#setup">Run locally</a> ·
+  <a href="#api-endpoints">API</a> ·
+  <a href="#tests">Tests</a>
+</p>
+
 ## Live Demo
 
 <p align="center">
@@ -16,16 +24,46 @@ A full-stack application for sentence embeddings, semantic similarity, and seman
   <a href="https://sentence-embedding-model.onrender.com/health">API health</a>
 </p>
 
-Click a preview to open that tool in the live app. Expand the guide for a quick walkthrough:
+Click a preview to open that tool in the live app. Open a card below for a ready-to-try example:
 
 <details>
-  <summary>Try the live features</summary>
+  <summary>🧠 Generate an embedding</summary>
 
-  - **Embedding:** Enter a sentence to view its 384-dimensional vector.
-  - **Similarity:** Compare two sentences and inspect their cosine similarity score.
-  - **Search:** Enter a query, adjust candidate sentences or Top-K, and view ranked results.
-  - **Evaluation and Model Card:** Explore model evaluation results and model details from the app navigation.
+  Enter: `The quick brown fox jumps over the lazy dog.`
+
+  The model returns a 384-dimensional vector. The live preview starts with:
+
+  ```text
+  [0.0439, 0.0589, 0.0482, 0.0775, ...]
+  ```
+
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app/embed">Try embedding →</a>
 </details>
+
+<details>
+  <summary>🔗 Compare sentence similarity</summary>
+
+  Try these sentences:
+
+  - `I enjoy reading books.`
+  - `I like reading literature.`
+
+  The live model scored them **0.8484 — Very Similar**.
+
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app/similarity">Try similarity →</a>
+</details>
+
+<details>
+  <summary>🔎 Search by meaning</summary>
+
+  Query: `Which sentences are about language and text?`
+
+  The top result is “Natural language processing enables computers to understand text.”
+
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app/search">Try semantic search →</a>
+</details>
+
+Use the app navigation to explore the **Evaluation** dashboard and **Model Card** too.
 
 ## Tech Stack
 
