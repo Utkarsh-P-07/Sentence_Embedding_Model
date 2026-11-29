@@ -17,6 +17,7 @@ export default function SearchPanel() {
   const [results, setResults] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const maxTopK = Math.min(Math.max(candidates.length, 1), 100)
 
   const addCandidate = () => {
     if (newCandidate.trim() && !candidates.includes(newCandidate.trim())) {
@@ -26,7 +27,9 @@ export default function SearchPanel() {
   }
 
   const removeCandidate = (idx) => {
-    setCandidates(candidates.filter((_, i) => i !== idx))
+    const updatedCandidates = candidates.filter((_, i) => i !== idx)
+    setCandidates(updatedCandidates)
+    setTopK(Math.min(topK, Math.min(Math.max(updatedCandidates.length, 1), 100)))
   }
 
   const handleSubmit = async (e) => {
@@ -49,14 +52,15 @@ export default function SearchPanel() {
     <div>
       <h1 className="text-2xl font-bold mb-2 text-gray-800">Semantic Search</h1>
       <p className="text-gray-500 mb-6">
-        Rank candidate sentences by semantic relevance to your query.
+        Rank candidate sentences by semantic relevance to your query. Cosine scores range from -1 to 1.
       </p>
 
       <div className="bg-white rounded-xl shadow p-6 mb-6">
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Query</label>
+            <label htmlFor="search-query" className="block text-sm font-medium text-gray-700 mb-1">Query</label>
             <input
+              id="search-query"
               type="text"
               className="w-full border border-gray-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Enter your search query..."
@@ -66,9 +70,9 @@ export default function SearchPanel() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <p className="block text-sm font-medium text-gray-700 mb-2">
               Candidates ({candidates.length})
-            </label>
+            </p>
             <div className="space-y-2 mb-3">
               {candidates.map((c, i) => (
                 <div key={i} className="flex items-center gap-2">
@@ -85,7 +89,9 @@ export default function SearchPanel() {
               ))}
             </div>
             <div className="flex gap-2">
+              <label htmlFor="new-candidate" className="sr-only">Add a candidate sentence</label>
               <input
+                id="new-candidate"
                 type="text"
                 className="flex-1 border border-gray-300 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
                 placeholder="Add a candidate sentence..."
@@ -104,13 +110,17 @@ export default function SearchPanel() {
           </div>
 
           <div className="flex items-center gap-4 mb-4">
-            <label className="text-sm font-medium text-gray-700">Top-K:</label>
+            <label htmlFor="top-k" className="text-sm font-medium text-gray-700">Top-K:</label>
             <input
+              id="top-k"
               type="number"
               min={1}
-              max={candidates.length}
+              max={maxTopK}
               value={topK}
-              onChange={(e) => setTopK(Number(e.target.value))}
+              onChange={(e) => {
+                const value = Number(e.target.value)
+                setTopK(Number.isFinite(value) ? Math.min(Math.max(value, 1), maxTopK) : 1)
+              }}
               className="w-20 border border-gray-300 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
           </div>
@@ -143,10 +153,18 @@ export default function SearchPanel() {
                 <div className="flex-1">
                   <p className="text-sm text-gray-800 mb-1">{r.sentence}</p>
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                    <div
+                      className="relative flex-1 bg-gray-200 rounded-full h-2"
+                      role="img"
+                      aria-label={`Cosine similarity scale from -1 to 1; score ${r.score.toFixed(4)}`}
+                    >
+                      <div className="absolute left-1/2 top-0 h-2 w-px bg-gray-500" />
                       <div
-                        className="h-2 rounded-full bg-indigo-500 transition-all duration-500"
-                        style={{ width: `${Math.round(r.score * 100)}%` }}
+                        className="absolute top-0 h-2 rounded-full bg-indigo-500 transition-all duration-500"
+                        style={{
+                          left: `${r.score < 0 ? (1 + Math.max(-1, r.score)) * 50 : 50}%`,
+                          width: `${Math.min(1, Math.abs(r.score)) * 50}%`,
+                        }}
                       />
                     </div>
                     <span className="text-xs font-mono text-gray-500">{r.score.toFixed(4)}</span>

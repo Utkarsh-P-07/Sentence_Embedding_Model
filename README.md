@@ -33,14 +33,32 @@ Sentence_Embedding_Model/
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python -m venv .venv
 ```
 
-The API will be available at http://localhost:8000
-Swagger docs at http://localhost:8000/docs
+Activate the virtual environment before installing dependencies:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux, use `source .venv/bin/activate`.
+
+Install the backend dependencies after activating the environment:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Start the API:
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
+```
+
+The API will be available at http://localhost:8001.
+Swagger docs are at http://localhost:8001/docs.
+The model is downloaded from Hugging Face on first startup and cached for later runs.
 
 ### Frontend
 
@@ -57,8 +75,10 @@ The app will be available at http://localhost:5173
 ```bash
 cd backend
 docker build -t sentence-embedding-api .
-docker run -p 8000:8000 sentence-embedding-api
+docker run -p 8001:8001 sentence-embedding-api
 ```
+
+The container downloads the model on first startup, so it needs internet access initially.
 
 ## API Endpoints
 
@@ -66,6 +86,7 @@ docker run -p 8000:8000 sentence-embedding-api
 |--------|----------|-------------|
 | GET | /health | Health check |
 | GET | /model-info | Model metadata |
+| GET | /evaluation-results | Latest saved STS evaluation results |
 | POST | /embed | Generate sentence embedding |
 | POST | /similarity | Compute cosine similarity |
 | POST | /search | Semantic search over candidates |
@@ -82,12 +103,29 @@ python -m evaluation.evaluate_sts
 ```
 
 Results are saved to `backend/evaluation/results/sts_results.json`.
-Expected Spearman correlation: ~0.88
+The Evaluation Dashboard displays the latest saved result.
+
+## Tests
+
+Run backend unit tests:
+
+```bash
+cd backend
+python -m unittest discover -s tests -v
+```
+
+Run frontend checks:
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
 
 ## Features
 
 - **Embedding Generation**: Convert any sentence to a 384-dimensional dense vector
-- **Semantic Similarity**: Compare two sentences and get a cosine similarity score (0–1)
+- **Semantic Similarity**: Compare two sentences and get a cosine similarity score (-1 to 1)
 - **Semantic Search**: Rank a list of candidate sentences by relevance to a query
 - **Evaluation Dashboard**: View model performance on STS Benchmark
 - **Model Card**: Full model documentation

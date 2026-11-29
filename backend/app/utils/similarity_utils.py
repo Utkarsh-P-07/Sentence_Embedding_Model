@@ -12,7 +12,7 @@ def cosine_similarity(v1: list[float], v2: list[float]) -> float:
     norm_b = np.linalg.norm(b)
     if norm_a == 0.0 or norm_b == 0.0:
         return 0.0
-    return float(np.dot(a, b) / (norm_a * norm_b))
+    return float(np.clip(np.dot(a, b) / (norm_a * norm_b), -1.0, 1.0))
 
 
 def rank_by_similarity(
@@ -22,7 +22,7 @@ def rank_by_similarity(
 ) -> List[dict]:
     """Rank candidates by cosine similarity to the query embedding."""
     scored = []
-    for i, (cand_emb, cand_text) in enumerate(zip(candidate_embs, candidates)):
+    for cand_emb, cand_text in zip(candidate_embs, candidates):
         score = cosine_similarity(query_emb, cand_emb)
         scored.append({"sentence": cand_text, "score": round(score, 6), "rank": 0})
 

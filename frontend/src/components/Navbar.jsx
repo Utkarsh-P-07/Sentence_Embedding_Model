@@ -11,11 +11,11 @@ const links = [
 export default function Navbar() {
   return (
     <nav className="bg-indigo-700 shadow-lg">
-      <div className="max-w-5xl mx-auto px-4 flex items-center justify-between h-16">
-        <span className="text-white font-bold text-lg tracking-tight">
+      <div className="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <span className="text-white font-bold text-lg tracking-tight whitespace-nowrap">
           🧠 Sentence Embedding Model
         </span>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {links.map(({ to, label }) => (
             <NavLink
               key={to}

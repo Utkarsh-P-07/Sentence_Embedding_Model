@@ -26,3 +26,8 @@ export async function getModelInfo() {
   return data
 }
 
+export async function getEvaluationResults() {
+  const { data } = await client.get('/evaluation-results')
+  return data
+}
+

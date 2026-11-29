@@ -1,19 +1,14 @@
-import os
-# Use cached model; skip HuggingFace Hub network checks after first download
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
-os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.models.embedding_model import embedding_model
-from app.routers import embed, similarity, search, model_info, health
+from app.routers import embed, evaluation, health, model_info, search, similarity
 from config import settings
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_: FastAPI):
     # Load model on startup
     embedding_model.load()
     yield
@@ -37,6 +32,7 @@ app.add_middleware(
 
 app.include_router(health.router, tags=["Health"])
 app.include_router(model_info.router, tags=["Model"])
+app.include_router(evaluation.router, tags=["Evaluation"])
 app.include_router(embed.router, tags=["Embeddings"])
 app.include_router(similarity.router, tags=["Similarity"])
 app.include_router(search.router, tags=["Search"])

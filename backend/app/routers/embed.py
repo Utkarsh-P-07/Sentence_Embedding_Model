@@ -7,7 +7,7 @@ router = APIRouter()
 
 
 @router.post("/embed")
-async def generate_embedding(request: EmbedRequest):
+def generate_embedding(request: EmbedRequest):
     try:
         embedding = embedding_model.encode(request.sentence)
         return {
