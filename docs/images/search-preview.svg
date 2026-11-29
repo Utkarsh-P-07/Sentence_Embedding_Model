@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Semantic search tool preview</title>
+  <desc id="desc">The live app's semantic search interface ranking candidate sentences by relevance to a query.</desc>
+  <rect width="960" height="560" rx="18" fill="#f9fafb"/>
+  <path d="M18 0h924a18 18 0 0 1 18 18v70H0V18A18 18 0 0 1 18 0Z" fill="#4338ca"/>
+  <text x="34" y="53" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">Sentence Embedding Model</text>
+  <text x="565" y="52" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15">Embedding</text>
+  <text x="660" y="52" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15">Similarity</text>
+  <text x="750" y="52" fill="#fff" font-family="Arial,sans-serif" font-size="15">Search</text>
+  <text x="34" y="139" fill="#1f2937" font-family="Arial,sans-serif" font-size="28" font-weight="700">Semantic Search</text>
+  <text x="34" y="168" fill="#6b7280" font-family="Arial,sans-serif" font-size="16">Rank candidate sentences by semantic relevance to your query.</text>
+  <rect x="34" y="190" width="892" height="146" rx="14" fill="#fff" stroke="#e5e7eb"/>
+  <text x="58" y="226" fill="#374151" font-family="Arial,sans-serif" font-size="15" font-weight="700">Query</text>
+  <rect x="58" y="241" width="844" height="44" rx="8" fill="#fff" stroke="#d1d5db"/>
+  <text x="74" y="269" fill="#374151" font-family="Arial,sans-serif" font-size="15">Which sentences are about language and text?</text>
+  <text x="58" y="315" fill="#6b7280" font-family="Arial,sans-serif" font-size="13">Candidates (5)  •  Top-K: 5</text>
+  <rect x="34" y="356" width="892" height="176" rx="14" fill="#fff" stroke="#e5e7eb"/>
+  <text x="58" y="391" fill="#1f2937" font-family="Arial,sans-serif" font-size="20" font-weight="700">Results</text>
+  <circle cx="76" cy="428" r="13" fill="#4f46e5"/>
+  <text x="72" y="433" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">1</text>
+  <text x="101" y="425" fill="#374151" font-family="Arial,sans-serif" font-size="14">Natural language processing enables computers to understand text.</text>
+  <rect x="101" y="438" width="680" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="441" y="438" width="145" height="8" rx="4" fill="#6366f1"/>
+  <text x="828" y="445" fill="#6b7280" font-family="Courier New,monospace" font-size="13">0.4246</text>
+  <circle cx="76" cy="481" r="13" fill="#4f46e5"/>
+  <text x="72" y="486" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">2</text>
+  <text x="101" y="478" fill="#374151" font-family="Arial,sans-serif" font-size="14">Python is a popular programming language.</text>
+  <rect x="101" y="491" width="680" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="441" y="491" width="60" height="8" rx="4" fill="#6366f1"/>
+  <text x="828" y="498" fill="#6b7280" font-family="Courier New,monospace" font-size="13">0.1763</text>
+</svg>

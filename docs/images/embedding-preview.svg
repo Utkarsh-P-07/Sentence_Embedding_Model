@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Sentence embedding tool preview</title>
+  <desc id="desc">The live app's embedding interface with a sentence input and a 384-dimensional model result.</desc>
+  <rect width="960" height="560" rx="18" fill="#f9fafb"/>
+  <path d="M18 0h924a18 18 0 0 1 18 18v70H0V18A18 18 0 0 1 18 0Z" fill="#4338ca"/>
+  <text x="34" y="53" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">Sentence Embedding Model</text>
+  <text x="565" y="52" fill="#fff" font-family="Arial,sans-serif" font-size="15">Embedding</text>
+  <text x="660" y="52" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15">Similarity</text>
+  <text x="750" y="52" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15">Search</text>
+  <text x="34" y="139" fill="#1f2937" font-family="Arial,sans-serif" font-size="28" font-weight="700">Sentence Embedding</text>
+  <text x="34" y="168" fill="#6b7280" font-family="Arial,sans-serif" font-size="16">Convert a sentence into a dense 384-dimensional vector representation.</text>
+  <rect x="34" y="190" width="892" height="138" rx="14" fill="#fff" stroke="#e5e7eb"/>
+  <text x="58" y="226" fill="#374151" font-family="Arial,sans-serif" font-size="15" font-weight="700">Input Sentence</text>
+  <rect x="58" y="242" width="844" height="44" rx="8" fill="#fff" stroke="#d1d5db"/>
+  <text x="74" y="270" fill="#374151" font-family="Arial,sans-serif" font-size="15">The quick brown fox jumps over the lazy dog.</text>
+  <rect x="58" y="298" width="190" height="38" rx="8" fill="#4f46e5"/>
+  <text x="76" y="323" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="700">Generate Embedding</text>
+  <rect x="34" y="352" width="892" height="180" rx="14" fill="#fff" stroke="#e5e7eb"/>
+  <text x="58" y="388" fill="#1f2937" font-family="Arial,sans-serif" font-size="20" font-weight="700">Result</text>
+  <rect x="58" y="405" width="260" height="58" rx="9" fill="#eef2ff"/>
+  <rect x="334" y="405" width="260" height="58" rx="9" fill="#eef2ff"/>
+  <rect x="610" y="405" width="292" height="58" rx="9" fill="#eef2ff"/>
+  <text x="74" y="428" fill="#818cf8" font-family="Arial,sans-serif" font-size="12">MODEL</text>
+  <text x="74" y="449" fill="#3730a3" font-family="Arial,sans-serif" font-size="15" font-weight="700">all-MiniLM-L6-v2</text>
+  <text x="350" y="428" fill="#818cf8" font-family="Arial,sans-serif" font-size="12">VERSION</text>
+  <text x="350" y="449" fill="#3730a3" font-family="Arial,sans-serif" font-size="15" font-weight="700">1.0.0</text>
+  <text x="626" y="428" fill="#818cf8" font-family="Arial,sans-serif" font-size="12">DIMENSIONS</text>
+  <text x="626" y="449" fill="#3730a3" font-family="Arial,sans-serif" font-size="15" font-weight="700">384</text>
+  <text x="58" y="489" fill="#6b7280" font-family="Arial,sans-serif" font-size="13">Vector preview</text>
+  <text x="58" y="512" fill="#374151" font-family="Courier New,monospace" font-size="13">[0.0439, 0.0589, 0.0482, 0.0775, ...]</text>
+</svg>

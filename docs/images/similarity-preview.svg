@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Semantic similarity tool preview</title>
+  <desc id="desc">The live app's similarity interface comparing two sentences and showing a cosine similarity score.</desc>
+  <rect width="960" height="560" rx="18" fill="#f9fafb"/>
+  <path d="M18 0h924a18 18 0 0 1 18 18v70H0V18A18 18 0 0 1 18 0Z" fill="#4338ca"/>
+  <text x="34" y="53" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">Sentence Embedding Model</text>
+  <text x="565" y="52" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15">Embedding</text>
+  <text x="660" y="52" fill="#fff" font-family="Arial,sans-serif" font-size="15">Similarity</text>
+  <text x="750" y="52" fill="#c7d2fe" font-family="Arial,sans-serif" font-size="15">Search</text>
+  <text x="34" y="139" fill="#1f2937" font-family="Arial,sans-serif" font-size="28" font-weight="700">Semantic Similarity</text>
+  <text x="34" y="168" fill="#6b7280" font-family="Arial,sans-serif" font-size="16">Compare two sentences and compute their cosine similarity.</text>
+  <rect x="34" y="190" width="892" height="206" rx="14" fill="#fff" stroke="#e5e7eb"/>
+  <text x="58" y="228" fill="#374151" font-family="Arial,sans-serif" font-size="15" font-weight="700">Sentence 1</text>
+  <rect x="58" y="242" width="844" height="46" rx="8" fill="#fff" stroke="#d1d5db"/>
+  <text x="74" y="271" fill="#374151" font-family="Arial,sans-serif" font-size="15">I enjoy reading books.</text>
+  <text x="58" y="323" fill="#374151" font-family="Arial,sans-serif" font-size="15" font-weight="700">Sentence 2</text>
+  <rect x="58" y="337" width="844" height="46" rx="8" fill="#fff" stroke="#d1d5db"/>
+  <text x="74" y="366" fill="#374151" font-family="Arial,sans-serif" font-size="15">I like reading literature.</text>
+  <rect x="34" y="418" width="892" height="114" rx="14" fill="#fff" stroke="#e5e7eb"/>
+  <text x="58" y="454" fill="#1f2937" font-family="Arial,sans-serif" font-size="20" font-weight="700">Result</text>
+  <text x="58" y="500" fill="#1f2937" font-family="Arial,sans-serif" font-size="34" font-weight="700">0.8484</text>
+  <text x="202" y="498" fill="#16a34a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Very Similar</text>
+  <rect x="476" y="479" width="414" height="14" rx="7" fill="#e5e7eb"/>
+  <rect x="683" y="479" width="176" height="14" rx="7" fill="#22c55e"/>
+  <path d="M683 472v28" stroke="#6b7280" stroke-width="2"/>
+  <text x="476" y="519" fill="#9ca3af" font-family="Arial,sans-serif" font-size="12">-1</text>
+  <text x="679" y="519" fill="#9ca3af" font-family="Arial,sans-serif" font-size="12">0</text>
+  <text x="878" y="519" fill="#9ca3af" font-family="Arial,sans-serif" font-size="12">1</text>
+</svg>
