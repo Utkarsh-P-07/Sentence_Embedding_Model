@@ -2,6 +2,31 @@
 
 A full-stack application for sentence embeddings, semantic similarity, and semantic search powered by Sentence-BERT (`all-MiniLM-L6-v2`).
 
+## Live Demo
+
+<p align="center">
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app/embed"><img src="docs/images/embedding-preview.svg" alt="Open the live sentence embedding tool" width="32%"></a>
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app/similarity"><img src="docs/images/similarity-preview.svg" alt="Open the live semantic similarity tool" width="32%"></a>
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app/search"><img src="docs/images/search-preview.svg" alt="Open the live semantic search tool" width="32%"></a>
+</p>
+
+<p align="center">
+  <a href="https://sentenceembeddingmodel-frontend.vercel.app"><strong>Open the app</strong></a> ·
+  <a href="https://sentence-embedding-model.onrender.com/docs">API documentation</a> ·
+  <a href="https://sentence-embedding-model.onrender.com/health">API health</a>
+</p>
+
+Click a preview to open that tool in the live app. Expand the guide for a quick walkthrough:
+
+<details>
+  <summary>Try the live features</summary>
+
+  - **Embedding:** Enter a sentence to view its 384-dimensional vector.
+  - **Similarity:** Compare two sentences and inspect their cosine similarity score.
+  - **Search:** Enter a query, adjust candidate sentences or Top-K, and view ranked results.
+  - **Evaluation and Model Card:** Explore model evaluation results and model details from the app navigation.
+</details>
+
 ## Tech Stack
 
 - **Model**: all-MiniLM-L6-v2 (Sentence-BERT via HuggingFace `sentence-transformers`)
@@ -25,7 +50,8 @@ Sentence_Embedding_Model/
 │   │   ├── api/
 │   │   └── components/
 │   └── vercel.json
-├── docs/
+├── docs/                     # API reference and README preview images
+│   └── images/
 └── README.md
 ```
 
@@ -84,13 +110,19 @@ VITE_API_URL=http://localhost:8001
 
 Deploy the backend and frontend as separate services.
 
+### Deployed services
+
+- **Frontend:** [sentenceembeddingmodel-frontend.vercel.app](https://sentenceembeddingmodel-frontend.vercel.app)
+- **Backend health:** [sentence-embedding-model.onrender.com/health](https://sentence-embedding-model.onrender.com/health)
+- **Interactive API docs:** [sentence-embedding-model.onrender.com/docs](https://sentence-embedding-model.onrender.com/docs)
+
 ### Backend on Render
 
 1. Create a **Web Service** from this GitHub repository and select **Python** as the runtime.
 2. Set the **Root Directory** to `backend`.
 3. Use `pip install -r requirements.txt` as the build command.
 4. Use `uvicorn app.main:app --host 0.0.0.0 --port $PORT` as the start command.
-5. Set the health check path to `/health`, then deploy and copy the service URL (for example, `https://your-api.onrender.com`).
+5. Set the health check path to `/health`, then deploy. The live service URL is `https://sentence-embedding-model.onrender.com`.
 
 The first startup downloads the model from Hugging Face. Choose an instance with enough memory for model inference (about 2 GB is recommended); free instances may run out of memory or have slow cold starts. Check Render's current plans and pricing before deploying.
 
@@ -98,12 +130,18 @@ The first startup downloads the model from Hugging Face. Choose an instance with
 
 1. Import the same GitHub repository as a Vercel project.
 2. Set the **Root Directory** to `frontend`; use `npm run build` as the build command and `dist` as the output directory.
-3. Add the environment variable `VITE_API_URL` with the Render backend URL (no trailing slash), for example `https://your-api.onrender.com`.
-4. Deploy and copy the site's production URL, for example `https://your-app.vercel.app`.
+3. Add the environment variable `VITE_API_URL` with the Render backend URL (no trailing slash): `https://sentence-embedding-model.onrender.com`.
+4. Deploy. The live site is `https://sentenceembeddingmodel-frontend.vercel.app`.
 
-`frontend/vercel.json` configures client-side route fallback for React Router. After the Vercel URL is known, set the Render environment variable `CORS_ORIGINS` to a JSON list containing that exact origin, for example `["https://your-app.vercel.app"]`, then redeploy/restart the backend. If you use a custom domain, include that origin as well. Redeploy the frontend after changing `VITE_API_URL`.
+`frontend/vercel.json` configures client-side route fallback for React Router. Set the Render environment variable `CORS_ORIGINS` to include the exact Vercel origin:
 
-Verify the backend at `https://your-api.onrender.com/health`, then open the Vercel site and try embedding, similarity, and search.
+```json
+["https://sentenceembeddingmodel-frontend.vercel.app"]
+```
+
+Restart or redeploy the backend after changing `CORS_ORIGINS`. If you use a custom frontend domain, include its origin too. Redeploy the frontend after changing `VITE_API_URL`.
+
+The backend is an API service and does not serve a homepage at `/`; use `/health` to check service status or `/docs` to explore the API. Open the Vercel site and try embedding, similarity, and search to verify the deployment.
 
 ## API Endpoints
 
