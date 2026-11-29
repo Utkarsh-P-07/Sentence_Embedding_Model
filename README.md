@@ -62,6 +62,8 @@ The model is downloaded from Hugging Face on first startup and cached for later 
 
 ### Frontend
 
+Requires Node.js 20.19+ or 22.12+.
+
 ```bash
 cd frontend
 npm install
