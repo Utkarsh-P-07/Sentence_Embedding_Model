@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const client = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: 'http://127.0.0.1:8001',
   headers: { 'Content-Type': 'application/json' },
   timeout: 30000,
 })
@@ -26,9 +26,3 @@ export async function getModelInfo() {
   return data
 }
 
-export async function getHealth() {
-  const { data } = await client.get('/health')
-  return data
-}
-
-export default client
