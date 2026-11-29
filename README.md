@@ -88,6 +88,30 @@ docker run -p 8001:8001 sentence-embedding-api
 
 The container downloads the model from Hugging Face on first startup, so it needs internet access initially.
 
+## Deploy (Vercel + Render)
+
+Deploy the backend and frontend as separate services. Model loading requires memory and the model is downloaded at startup; select a Render instance with enough RAM (about 2 GB is recommended). Free instances may run out of memory or have slow cold starts. Check Render's current plans and pricing before deploying.
+
+### Backend on Render
+
+1. Create a **Web Service** from this GitHub repository and select **Docker** as the runtime.
+2. Set the **Root Directory** to `backend` (the Dockerfile is `backend/Dockerfile`).
+3. Set the health check path to `/health`.
+4. Deploy, then copy the service URL, for example `https://your-api.onrender.com`.
+
+The container listens on Render's `PORT` environment variable and falls back to port `8001` for local Docker use. The first startup downloads the model from Hugging Face.
+
+### Frontend on Vercel
+
+1. Import the same GitHub repository as a Vercel project.
+2. Set the **Root Directory** to `frontend`; use `npm run build` as the build command and `dist` as the output directory.
+3. Add the environment variable `VITE_API_URL` with the Render backend URL (no trailing slash), for example `https://your-api.onrender.com`.
+4. Deploy and copy the site's production URL, for example `https://your-app.vercel.app`.
+
+`frontend/vercel.json` configures client-side route fallback for React Router. After the Vercel URL is known, set the Render environment variable `CORS_ORIGINS` to a JSON list containing that exact origin, for example `["https://your-app.vercel.app"]`, then redeploy/restart the backend. If you use a custom domain, include that origin as well. Redeploy the frontend after changing `VITE_API_URL`.
+
+Verify the backend at `https://your-api.onrender.com/health`, then open the Vercel site and try embedding, similarity, and search.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
